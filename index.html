@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatismes Maths 2nde</title>
+<meta name="claude:search" content="Application de révision des automatismes de mathématiques de Seconde : cours illustrés, exercices corrigés et QCM notés, chapitre par chapitre.">
+<meta name="theme-color" content="#0b7285">
+<meta name="description" content="Révisions des automatismes de mathématiques de Seconde : cours, exercices et QCM.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Automaths 2nde">
+<style>
+/* Mise en page : une colonne pour téléphone, en-tête collant, cartes arrondies sur fond ivoire. */
+:root{
+  --bg:#fbf6ea; --card:#fffdf8; --ink:#25303a; --muted:#5f6b73; --line:#eadfc9;
+  --orange:#e8590c; --orange-l:#ffe8cc; --teal:#0b7285; --teal-d:#085a69; --teal-l:#d6eef0;
+  --ok:#2f9e44; --ko:#d62828; --ok-l:#e3f4e6; --ko-l:#fbe4e4;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--teal);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+header.top .logo{flex:none;width:40px;height:40px}
+header.top h1{font-size:1.1rem;margin:0;line-height:1.2}
+header.top p{margin:0;font-size:.85rem;opacity:.9}
+main{padding-block:18px 28px;display:flex;flex-direction:column;gap:18px}
+h2{font-size:1.35rem;margin:0;text-wrap:balance;line-height:1.25}
+h3{font-size:1.12rem;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.muted{color:var(--muted)}
+
+/* Progression */
+.progress{height:14px;background:var(--teal-l);border-radius:99px;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--orange));border-radius:99px;transition:width .4s}
+.prog-row{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Catalogue */
+.theme-title{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.theme-title i{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.chap-card{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--tc,var(--teal));border-radius:var(--radius);padding:14px;color:var(--ink);min-height:84px}
+.chap-card svg{flex:none;width:52px;height:52px}
+.chap-card .meta{min-width:0;display:flex;flex-direction:column;gap:4px}
+.chap-card .num{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chap-card strong{font-size:1.05rem;line-height:1.25}
+.badge{align-self:flex-start;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--orange-l);color:#9a3a06}
+.badge.ok{background:var(--ok-l);color:#1f6d2f}
+
+/* Installation */
+details.install{background:var(--teal-l);border-radius:var(--radius);padding:12px 16px}
+details.install summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details.install ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
+/* Chapitre */
+.chap-head{display:flex;flex-direction:column;gap:10px}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700}
+.nav-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.nav-btn.back{align-self:flex-start}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:8px;margin-inline:-4px;padding-inline:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:none;scroll-snap-align:start;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;white-space:nowrap}
+.tab-btn[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.intro{border-left:6px solid var(--orange);background:var(--orange-l);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.section-title{display:flex;align-items:baseline;gap:10px}
+.section-title .n{flex:none;font-weight:800;color:var(--orange)}
+.illus{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;justify-content:center}
+.illus svg{width:100%;max-width:420px;height:auto;display:block}
+.retenir{background:var(--teal-l);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.retenir .lab,.exemple .lab{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.retenir .lab{color:var(--teal-d)}
+.exemple{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.exemple .lab{color:#9a3a06}
+.formule{background:#fff;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.92em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* Tableaux */
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.prop{border-collapse:collapse;font-size:.95rem;margin:4px auto;font-variant-numeric:tabular-nums}
+table.prop th,table.prop td{border:1.5px solid var(--teal);padding:6px 10px;text-align:center;white-space:nowrap}
+table.prop th{background:var(--teal-l);text-align:left}
+@media (max-width:400px){table.prop{font-size:.85rem}table.prop th,table.prop td{padding:5px 7px}}
+
+/* Exercices */
+.ex-block{display:flex;flex-direction:column;gap:10px}
+.ex-num{font-weight:800;color:var(--orange)}
+.ex-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-row input{flex:1 1 140px;min-width:0;min-height:48px;font:inherit;font-size:1.05rem;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.ex-row input.is-ok{border-color:var(--ok);background:var(--ok-l)}
+.ex-row input.is-ko{border-color:var(--ko);background:var(--ko-l)}
+.check-btn,.sol-btn{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:700}
+.sol-btn{background:var(--card);color:var(--teal)}
+.feedback{font-weight:700}
+.feedback.ok{color:var(--ok)}
+.feedback.ko{color:var(--ko)}
+.feedback .good{color:var(--ok)}
+.correction{background:#fff;border-left:5px solid var(--teal);border-radius:10px;padding:10px 12px}
+
+/* Boutons de réponse (QCM et vrai/faux) */
+.answers{display:grid;grid-template-columns:1fr;gap:8px}
+.vf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ans-btn,.vf-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.vf-btn{justify-content:center}
+.ans-btn .let{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-l);color:var(--teal-d);font-weight:800}
+.ans-btn.correct,.vf-btn.correct{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.ans-btn.wrong,.vf-btn.wrong{background:#d62828;border-color:#d62828;color:#fff}
+.ans-btn.correct .let,.ans-btn.wrong .let{background:#fff;color:var(--ink)}
+.ans-btn:disabled,.vf-btn:disabled{cursor:default;opacity:1}
+.ans-btn:disabled:not(.correct):not(.wrong),.vf-btn:disabled:not(.correct):not(.wrong){opacity:.6}
+.q-block .qnum{font-size:.85rem;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.06em}
+.explication{background:var(--teal-l);border-radius:12px;padding:10px 12px}
+.scorebar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);align-self:center;background:var(--ink);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.result{align-items:center;text-align:center;border:2px solid var(--orange)}
+.result .big{font-size:2.4rem;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--line);padding-block:16px 24px;text-align:center;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><circle cx="13" cy="13" r="5" fill="none" stroke="#e8590c" stroke-width="3.5"/><circle cx="27" cy="27" r="5" fill="none" stroke="#e8590c" stroke-width="3.5"/><path d="M29 9 11 31" stroke="#0b7285" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><h1>Mathématiques · Seconde</h1><p>Automatismes</p></div>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer><div class="wrap">Automatismes Maths 2nde · ebpro · houssen</div></footer>
+
+<script>
+/* =====================================================================
+   DONNÉES : pour ajouter un chapitre, ajouter un objet dans CHAPTERS.
+   Écriture des fractions dans les textes : [[a/b]]
+   ===================================================================== */
+const SUBJECT = { matiere: "Mathématiques", niveau: "Seconde", storageKey: "automaths2nde-progression" };
+
+const THEMES = [
+  { id: "prop", nom: "Proportions et pourcentages", couleur: "#0b7285" },
+  { id: "evol", nom: "Évolutions et variations", couleur: "#e8590c" },
+  { id: "calc", nom: "Calcul numérique et algébrique", couleur: "#7048e8" },
+  { id: "fonc", nom: "Fonctions et représentations", couleur: "#2b8a3e" },
+  { id: "stat", nom: "Statistiques et probabilités", couleur: "#c2255c" },
+  { id: "geom", nom: "Géométrie et mesures", couleur: "#1864ab" }
+];
+
+const SVG_PROP_ICON = '<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#d6eef0"/><circle cx="17" cy="17" r="6" fill="none" stroke="#e8590c" stroke-width="4"/><circle cx="35" cy="35" r="6" fill="none" stroke="#e8590c" stroke-width="4"/><path d="M38 13 14 39" stroke="#0b7285" stroke-width="4.5" stroke-linecap="round"/></svg>';
+
+const CHAPTERS = [
+{
+  id: "ch01",
+  numero: 1,
+  titre: "Calculer avec des proportions",
+  theme: "prop",
+  icone: "<svg viewBox=\"0 0 52 52\" aria-hidden=\"true\"><rect width=\"52\" height=\"52\" rx=\"14\" fill=\"#d6eef0\"/><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"4\"/><circle cx=\"35\" cy=\"35\" r=\"6\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"4\"/><path d=\"M38 13 14 39\" stroke=\"#0b7285\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></svg>",
+  intro: [ "Dire qu'un tiers d'une classe est inscrit à l'association sportive, c'est donner une proportion : la part d'une partie dans un tout.", "Une proportion s'écrit indifféremment en fraction, en décimal ou en pourcentage, et l'on choisit l'écriture la plus commode pour calculer.", "Ce chapitre fait travailler la quatrième proportionnelle, puis le calcul et l'application d'une proportion, la recherche d'un effectif total et les proportions emboîtées." ],
+  sections: [
+   {
+   "titre": "Compléter un tableau de proportionnalité",
+   "svg": "<svg viewBox=\"0 0 340 130\" role=\"img\" aria-label=\"Tableau de proportionnalité : 4 cahiers coûtent 10 euros, 6 cahiers coûtent 15 euros, on multiplie par 2,5.\"><rect x=\"10\" y=\"20\" width=\"250\" height=\"90\" rx=\"10\" fill=\"#fff\" stroke=\"#0b7285\" stroke-width=\"2\"/><line x1=\"10\" y1=\"65\" x2=\"260\" y2=\"65\" stroke=\"#0b7285\" stroke-width=\"2\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"110\" stroke=\"#0b7285\" stroke-width=\"2\"/><line x1=\"190\" y1=\"20\" x2=\"190\" y2=\"110\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"11\" y=\"21\" width=\"108\" height=\"43\" rx=\"9\" fill=\"#d6eef0\"/><rect x=\"11\" y=\"66\" width=\"108\" height=\"43\" fill=\"#d6eef0\"/><text x=\"65\" y=\"48\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Cahiers</text><text x=\"65\" y=\"93\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Prix (€)</text><g font-family=\"system-ui,sans-serif\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"155\" y=\"50\" fill=\"#25303a\">4</text><text x=\"225\" y=\"50\" fill=\"#25303a\">6</text><text x=\"155\" y=\"95\" fill=\"#e8590c\">10</text><text x=\"225\" y=\"95\" fill=\"#e8590c\">15</text></g><path d=\"M268 40 C300 40 300 88 268 88\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"3\"/><path d=\"M268 88 l10 -7 M268 88 l10 6\" stroke=\"#e8590c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"296\" y=\"70\" font-size=\"16\" fill=\"#e8590c\" font-family=\"system-ui,sans-serif\" font-weight=\"800\">× 2,5</text></svg>",
+   "retenir": [
+   "Deux grandeurs sont <b>proportionnelles</b> quand on obtient les valeurs de l'une en multipliant celles de l'autre par un même nombre non nul, le <b>coefficient de proportionnalité</b>.",
+   "Quand trois valeurs d'un tableau de proportionnalité sont connues, on peut calculer la quatrième, appelée <b>quatrième proportionnelle</b>.",
+   "<b>Égalité des produits en croix :</b> si [[a/b]] = [[c/d]] (avec b et d non nuls), alors a × d = b × c.",
+   "<b>Retour à l'unité :</b> on calcule la valeur correspondant à 1, puis on multiplie par la quantité voulue."
+   ],
+   "exemples": [
+   "5 kg de pommes coûtent 12 €. Combien coûtent 8 kg ?",
+   "<div class=\"table-wrap\"><table class=\"prop\"><tr><th>Masse (kg)</th><td>5</td><td>8</td></tr><tr><th>Prix (€)</th><td>12</td><td>?</td></tr></table></div>",
+   "• Coefficient : 12 ÷ 5 = 2,4, donc ? = 8 × 2,4 = 19,2.",
+   "• Produits en croix : 5 × ? = 8 × 12 = 96, donc ? = [[96/5]] = 19,2.",
+   "• Retour à l'unité : 1 kg coûte 12 ÷ 5 = 2,40 €, donc 8 kg coûtent 8 × 2,40 = 19,20 €."
+   ]
+   },
+   {
+   "titre": "Calculer une proportion",
+   "svg": "<svg viewBox=\"0 0 330 150\" role=\"img\" aria-label=\"25 points dont 9 en orange : 9 sur 25 égale 0,36 soit 36 %.\"><g id=\"pts\"></g><circle cx=\"28\" cy=\"22\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"22\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"22\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"22\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"22\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"28\" cy=\"49\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"49\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"49\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"49\" r=\"10\" fill=\"#e8590c\" stroke=\"#e8590c\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"49\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"28\" cy=\"76\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"76\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"76\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"76\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"76\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"28\" cy=\"103\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"103\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"103\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"103\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"103\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"28\" cy=\"130\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"130\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"130\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"130\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"130\" r=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><g font-family=\"system-ui,sans-serif\" fill=\"#25303a\"><text x=\"180\" y=\"42\" font-size=\"15\">Juniors : <tspan font-weight=\"800\" fill=\"#e8590c\">9</tspan></text><text x=\"180\" y=\"66\" font-size=\"15\">Membres : <tspan font-weight=\"800\" fill=\"#0b7285\">25</tspan></text><text x=\"180\" y=\"100\" font-size=\"17\" font-weight=\"800\">p = 9 ÷ 25</text><text x=\"180\" y=\"126\" font-size=\"17\" font-weight=\"800\" fill=\"#e8590c\">= 0,36 = 36 %</text></g></svg>",
+   "retenir": [
+   "On considère un ensemble E d'effectif N et une partie A de E d'effectif n.",
+   "<div class=\"formule\">p = [[effectif de A/effectif de E]] = [[n/N]]</div>",
+   "Une proportion est toujours comprise entre 0 et 1 (entre 0 % et 100 %).",
+   "Elle peut s'écrire en fraction, en décimal ou en pourcentage : t % = [[t/100]]."
+   ],
+   "exemples": [
+   "Une classe de 32 élèves compte 12 demi-pensionnaires.",
+   "Proportion de demi-pensionnaires : p = [[12/32]] = [[3/8]] = 0,375 = 37,5 %.",
+   "Changer d'écriture : [[2/5]] = 0,4 = 40 % ; 0,125 = [[1/8]] = 12,5 % ; 250 % = 2,5."
+   ]
+   },
+   {
+   "titre": "Appliquer une proportion",
+   "svg": "<svg viewBox=\"0 0 330 120\" role=\"img\" aria-label=\"Barre de 240 spectateurs dont 35 pour cent, soit 84, en orange.\"><rect x=\"15\" y=\"40\" width=\"300\" height=\"38\" rx=\"8\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"15\" y=\"40\" width=\"105\" height=\"38\" rx=\"8\" fill=\"#e8590c\"/><rect x=\"100\" y=\"40\" width=\"20\" height=\"38\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"800\"><text x=\"67\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#fff\">35 %</text><text x=\"67\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#e8590c\">n = 84</text><text x=\"218\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#085a69\">65 %</text><text x=\"165\" y=\"104\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\">N = 240 spectateurs</text></g><path d=\"M15 86 v6 h300 v-6\" fill=\"none\" stroke=\"#25303a\" stroke-width=\"1.5\"/></svg>",
+   "retenir": [
+   "Si l'on connaît la proportion p d'une partie et l'effectif total N, l'effectif de la partie est :",
+   "<div class=\"formule\">n = p × N</div>",
+   "Prendre « [[a/b]] de N » ou « t % de N », c'est multiplier N par cette proportion."
+   ],
+   "exemples": [
+   "Un parking de 480 places réserve [[1/12]] de ses places aux véhicules électriques.",
+   "Nombre de places réservées : [[1/12]] × 480 = 480 ÷ 12 = 40.",
+   "Avec un pourcentage : 15 % de 320 = 0,15 × 320 = 48."
+   ]
+   },
+   {
+   "titre": "Retrouver un effectif total",
+   "svg": "<svg viewBox=\"0 0 330 130\" role=\"img\" aria-label=\"Barre découpée en 8 parts, 3 parts orange valent 45, chaque part vaut 15, total 120.\"><g font-family=\"system-ui,sans-serif\"><rect x=\"15\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#e8590c\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"33.75\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">15</text><rect x=\"52.5\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#e8590c\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"71.25\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">15</text><rect x=\"90\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#e8590c\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"108.75\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">15</text><rect x=\"127.5\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"146.25\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#085a69\">15</text><rect x=\"165\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"183.75\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#085a69\">15</text><rect x=\"202.5\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"221.25\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#085a69\">15</text><rect x=\"240\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"258.75\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#085a69\">15</text><rect x=\"277.5\" y=\"42\" width=\"37.5\" height=\"36\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"1.5\"/><text x=\"296.25\" y=\"65\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#085a69\">15</text><text x=\"71\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"800\" fill=\"#e8590c\">3/8 → 45 élèves</text><path d=\"M15 86 v6 h300 v-6\" fill=\"none\" stroke=\"#25303a\" stroke-width=\"1.5\"/><text x=\"165\" y=\"112\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"800\" fill=\"#25303a\">N = 45 ÷ 3 × 8 = 120</text></g></svg>",
+   "retenir": [
+   "Si l'on connaît l'effectif n d'une partie et sa proportion p (non nulle), on retrouve l'effectif total N :",
+   "<div class=\"formule\">p × N = n &nbsp;donc&nbsp; N = [[n/p]]</div>",
+   "Diviser par une fraction revient à multiplier par son inverse."
+   ],
+   "exemples": [
+   "Dans un orchestre, 18 musiciens jouent du violon, ce qui représente [[2/5]] de l'effectif.",
+   "[[2/5]] × N = 18 donc N = 18 × [[5/2]] = 45. L'orchestre compte 45 musiciens.",
+   "Contrôle : [[2/5]] × 45 = 18. ✔"
+   ]
+   },
+   {
+   "titre": "Proportion d'une proportion",
+   "svg": "<svg viewBox=\"0 0 330 160\" role=\"img\" aria-label=\"Un jardin, 60 pour cent en potager, dont un quart en tomates : 15 pour cent du jardin.\"><rect x=\"15\" y=\"15\" width=\"300\" height=\"110\" rx=\"10\" fill=\"#fff\" stroke=\"#25303a\" stroke-width=\"2\"/><rect x=\"15\" y=\"15\" width=\"180\" height=\"110\" rx=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"16\" y=\"98\" width=\"178\" height=\"26\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"700\"><text x=\"255\" y=\"74\" font-size=\"14\" text-anchor=\"middle\" fill=\"#25303a\">Jardin (E)</text><text x=\"105\" y=\"50\" font-size=\"14\" text-anchor=\"middle\" fill=\"#085a69\">Potager (A) : 60 %</text><text x=\"105\" y=\"70\" font-size=\"13\" text-anchor=\"middle\" fill=\"#085a69\">de E</text><text x=\"105\" y=\"116\" font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\">Tomates (B) : 1/4 de A</text><text x=\"165\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" fill=\"#e8590c\" font-weight=\"800\">0,6 × 0,25 = 0,15 = 15 % de E</text></g></svg>",
+   "retenir": [
+   "E est un ensemble, A une partie de E et B une partie de A.",
+   "On note p<sub>A</sub> la proportion de A dans E, et p<sub>B</sub> la proportion de B dans A.",
+   "<div class=\"formule\">Proportion de B dans E : p = p<sub>A</sub> × p<sub>B</sub></div>",
+   "Attention : on <b>multiplie</b> les proportions, on ne les additionne pas."
+   ],
+   "exemples": [
+   "Dans un lycée, [[3/5]] des élèves sont des filles ; [[1/3]] d'entre elles font partie d'un club sportif.",
+   "Part des élèves du lycée qui sont des filles inscrites au club : [[3/5]] × [[1/3]] = [[3/15]] = [[1/5]] = 20 %.",
+   "Avec des pourcentages : 40 % de 25 % donnent 0,4 × 0,25 = 0,1 = 10 %."
+   ]
+   }
+   ],
+  exercices: [
+   {
+   "type": "num",
+   "enonce": "Calculer [[3/7]] × 42.",
+   "reponse": 18,
+   "correction": "42 ÷ 7 = 6, puis 6 × 3 = 18."
+   },
+   {
+   "type": "num",
+   "enonce": "3 baguettes coûtent 3,60 €. Combien coûtent 7 baguettes (en €) ?",
+   "reponse": 8.4,
+   "unite": "€",
+   "correction": "Retour à l'unité : 3,60 ÷ 3 = 1,20 € la baguette, puis 7 × 1,20 = 8,40 €."
+   },
+   {
+   "type": "num",
+   "enonce": "Ce tableau est un tableau de proportionnalité.<div class=\"table-wrap\"><table class=\"prop\"><tr><th>Farine (g)</th><td>250</td><td>400</td></tr><tr><th>Crêpes</th><td>10</td><td>?</td></tr></table></div>Combien de crêpes obtient-on avec 400 g de farine ?",
+   "reponse": 16,
+   "correction": "Coefficient : 10 ÷ 250 = 0,04 crêpe par gramme, donc 400 × 0,04 = 16 crêpes. (Produits en croix : [[400 × 10/250]] = 16.)"
+   },
+   {
+   "type": "num",
+   "enonce": "Déterminer x sachant que [[x/9]] = [[8/12]].",
+   "reponse": 6,
+   "correction": "Produits en croix : 12 × x = 9 × 8 = 72, donc x = [[72/12]] = 6."
+   },
+   {
+   "type": "num",
+   "enonce": "Quatrième proportionnelle : 4,5 correspond à 6 ; à quoi correspond 7,5 ?",
+   "reponse": 10,
+   "correction": "Produits en croix : ? = [[7,5 × 6/4,5]] = [[45/4,5]] = 10."
+   },
+   {
+   "type": "num",
+   "enonce": "Sur les 75 passagers d'un bus, 27 ont moins de 18 ans. Quelle est la proportion de moins de 18 ans, en pourcentage ?",
+   "reponse": 36,
+   "unite": "%",
+   "correction": "[[27/75]] = [[9/25]] = [[36/100]] = 36 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Écrire la proportion [[7/8]] sous forme décimale.",
+   "reponse": 0.875,
+   "correction": "7 ÷ 8 = 0,875 (car [[1/8]] = 0,125 et 7 × 0,125 = 0,875)."
+   },
+   {
+   "type": "num",
+   "enonce": "Un village compte 1 250 habitants, dont 8 % ont plus de 80 ans. Combien d'habitants ont plus de 80 ans ?",
+   "reponse": 100,
+   "correction": "0,08 × 1 250 = 100 habitants."
+   },
+   {
+   "type": "num",
+   "enonce": "Calculer [[2/9]] de 135.",
+   "reponse": 30,
+   "correction": "135 ÷ 9 = 15, puis 15 × 2 = 30."
+   },
+   {
+   "type": "num",
+   "enonce": "Un club de randonnée compte 56 adhérents majeurs, ce qui représente [[7/10]] de ses membres. Combien le club a-t-il de membres ?",
+   "reponse": 80,
+   "correction": "[[7/10]] × N = 56 donc N = 56 × [[10/7]] = 8 × 10 = 80. Contrôle : [[7/10]] × 80 = 56. ✔"
+   },
+   {
+   "type": "num",
+   "enonce": "Dans une classe, 21 élèves portent des lunettes, soit 35 % de la classe. Combien la classe compte-t-elle d'élèves ?",
+   "reponse": 60,
+   "correction": "0,35 × N = 21 donc N = 21 ÷ 0,35 = 60."
+   },
+   {
+   "type": "num",
+   "enonce": "Dans une médiathèque, 40 % des documents sont des livres et 15 % de ces livres sont des bandes dessinées. Quelle proportion des documents sont des bandes dessinées (en %) ?",
+   "reponse": 6,
+   "unite": "%",
+   "correction": "On multiplie les proportions : 0,4 × 0,15 = 0,06 = 6 %."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : prendre la moitié de la moitié d'une quantité revient à en prendre le quart.",
+   "reponse": true,
+   "correction": "[[1/2]] × [[1/2]] = [[1/4]] : c'est bien le quart."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : dans un groupe, 7 personnes sur 5 peuvent être gauchères.",
+   "reponse": false,
+   "correction": "La partie ne peut pas dépasser le tout : [[7/5]] = 1,4 &gt; 1 n'est pas une proportion possible."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : si 30 % des élèves sont internes et 20 % des internes sont en Seconde, alors 50 % des élèves sont des internes de Seconde.",
+   "reponse": false,
+   "correction": "On multiplie, on n'additionne pas : 0,3 × 0,2 = 0,06, soit 6 % des élèves."
+   }
+   ],
+  qcm: [
+   {
+   "q": "Sur un lot de 200 ampoules, 14 sont défectueuses. Quelle est la proportion d'ampoules défectueuses ?",
+   "options": [
+   "0,7 %",
+   "14 %",
+   "7 %",
+   "1,4 %"
+   ],
+   "reponse": 2,
+   "explication": "[[14/200]] = [[7/100]] = 0,07 = 7 %."
+   },
+   {
+   "q": "Ce tableau est un tableau de proportionnalité.<div class=\"table-wrap\"><table class=\"prop\"><tr><th>x</th><td>3</td><td>8</td></tr><tr><th>y</th><td>7,5</td><td>?</td></tr></table></div>La valeur manquante est :",
+   "options": [
+   "20",
+   "12,5",
+   "18",
+   "22,5"
+   ],
+   "reponse": 0,
+   "explication": "Coefficient : 7,5 ÷ 3 = 2,5, donc ? = 8 × 2,5 = 20."
+   },
+   {
+   "q": "[[3/5]] de 85 est égal à :",
+   "options": [
+   "17",
+   "34",
+   "45",
+   "51"
+   ],
+   "reponse": 3,
+   "explication": "85 ÷ 5 = 17, puis 17 × 3 = 51. (17 correspond à [[1/5]] seulement.)"
+   },
+   {
+   "q": "Dans un collège, 126 élèves sont demi-pensionnaires, soit 30 % de l'effectif. Combien le collège compte-t-il d'élèves ?",
+   "options": [
+   "378",
+   "420",
+   "156",
+   "396"
+   ],
+   "reponse": 1,
+   "explication": "0,3 × N = 126 donc N = 126 ÷ 0,3 = 420. Contrôle : 30 % de 420 = 126. ✔"
+   },
+   {
+   "q": "2,5 kg de cerises coûtent 15 €. Combien coûtent 4 kg de ces cerises ?",
+   "options": [
+   "21 €",
+   "24 €",
+   "22,50 €",
+   "16,50 €"
+   ],
+   "reponse": 1,
+   "explication": "Retour à l'unité : 15 ÷ 2,5 = 6 € le kilo, donc 4 × 6 = 24 €."
+   },
+   {
+   "q": "Dans une forêt, 60 % des arbres sont des feuillus et 35 % des feuillus sont des chênes. Quelle est la proportion de chênes parmi tous les arbres ?",
+   "options": [
+   "95 %",
+   "25 %",
+   "35 %",
+   "21 %"
+   ],
+   "reponse": 3,
+   "explication": "0,6 × 0,35 = 0,21 = 21 %. On multiplie les proportions."
+   },
+   {
+   "q": "Laquelle de ces écritures n'est PAS égale à [[3/8]] ?",
+   "options": [
+   "3,8",
+   "0,375",
+   "37,5 %",
+   "[[6/16]]"
+   ],
+   "reponse": 0,
+   "explication": "[[3/8]] = 3 ÷ 8 = 0,375 = 37,5 % = [[6/16]]. Le nombre 3,8 n'a rien à voir avec ce quotient."
+   },
+   {
+   "q": "Si [[x/15]] = [[4/6]], alors x est égal à :",
+   "options": [
+   "8",
+   "12",
+   "10",
+   "9"
+   ],
+   "reponse": 2,
+   "explication": "6 × x = 15 × 4 = 60, donc x = 10."
+   },
+   {
+   "q": "Une classe de 30 élèves compte 18 filles. Quelle est la proportion de garçons ?",
+   "options": [
+   "[[3/5]]",
+   "60 %",
+   "[[12/18]]",
+   "[[2/5]]"
+   ],
+   "reponse": 3,
+   "explication": "Il y a 30 − 18 = 12 garçons : [[12/30]] = [[2/5]] = 40 %. ([[3/5]] = 60 % est la proportion de filles.)"
+   },
+   {
+   "q": "On interroge 1 500 personnes : [[2/3]] répondent « oui » et, parmi elles, [[1/5]] sont retraitées. Combien de retraités ont répondu « oui » ?",
+   "options": [
+   "200",
+   "300",
+   "1 000",
+   "500"
+   ],
+   "reponse": 0,
+   "explication": "[[2/3]] × [[1/5]] = [[2/15]], et [[2/15]] × 1 500 = 200. (1 000 est le nombre total de « oui ».)"
+   }
+   ]
+},
+{
+  id: "ch02",
+  numero: 2,
+  titre: "Calculer avec des pourcentages",
+  theme: "prop",
+  icone: "<svg viewBox=\"0 0 52 52\" aria-hidden=\"true\"><rect width=\"52\" height=\"52\" rx=\"14\" fill=\"#d6eef0\"/><circle cx=\"26\" cy=\"26\" r=\"15\" fill=\"#fff\" stroke=\"#0b7285\" stroke-width=\"3\"/><path d=\"M26 26 V11 A15 15 0 0 1 41 26 Z\" fill=\"#e8590c\"/></svg>",
+  intro: [ "Taux de remplissage d'une salle, part de réussite à un examen, remise en magasin : les pourcentages sont partout.", "Un pourcentage n'est rien d'autre qu'une proportion ramenée à 100 ; on le manipule donc comme une fraction ou un nombre décimal.", "Ce chapitre fait calculer un pourcentage, prendre un pourcentage d'une quantité, retrouver un total et enchaîner deux pourcentages." ],
+  sections: [
+   {
+   "titre": "Comprendre ce qu'est un pourcentage",
+   "svg": "<svg viewBox=\"0 0 330 140\" role=\"img\" aria-label=\"Grille de 100 cases dont 37 en orange : 37 pour cent égale 37 sur 100 égale 0,37.\"><rect x=\"15\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"27\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"39\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"51\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"63\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"75\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"87\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"99\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"111\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"123\" y=\"10\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"15\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"27\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"39\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"51\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"63\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"75\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"87\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"99\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"111\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"123\" y=\"22\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"15\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"27\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"39\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"51\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"63\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"75\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"87\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"99\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"111\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"123\" y=\"34\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"15\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"27\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"39\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"51\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"63\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"75\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"87\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#e8590c\"/><rect x=\"99\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"46\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"58\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"70\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"82\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"106\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"15\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"27\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"39\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"51\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"63\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"75\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"87\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"99\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"111\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><rect x=\"123\" y=\"118\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#d6eef0\"/><g font-family=\"system-ui,sans-serif\" fill=\"#25303a\"><text x=\"160\" y=\"40\" font-size=\"15\">37 cases sur 100</text><text x=\"160\" y=\"72\" font-size=\"18\" font-weight=\"800\" fill=\"#e8590c\">37 % = 37/100</text><text x=\"160\" y=\"102\" font-size=\"18\" font-weight=\"800\" fill=\"#0b7285\">= 0,37</text></g></svg>",
+   "retenir": [
+   "Un <b>pourcentage</b> est une proportion écrite comme une fraction de dénominateur 100.",
+   "<div class=\"formule\">t % = [[t/100]]</div>",
+   "Pour passer d'un pourcentage à l'écriture décimale, on divise par 100 ; pour faire l'inverse, on multiplie par 100."
+   ],
+   "exemples": [
+   "64 % = [[64/100]] = 0,64.",
+   "3 % = [[3/100]] = 0,03 et 0,7 % = [[0,7/100]] = 0,007.",
+   "200 % = [[200/100]] = 2 : prendre 200 % d'une quantité, c'est la doubler."
+   ]
+   },
+   {
+   "titre": "Calculer un pourcentage",
+   "svg": "<svg viewBox=\"0 0 330 120\" role=\"img\" aria-label=\"Barre de 640 adhérents dont 96, soit 15 pour cent, en orange.\"><rect x=\"15\" y=\"40\" width=\"300\" height=\"36\" rx=\"8\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"15\" y=\"40\" width=\"45\" height=\"36\" rx=\"8\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"800\"><text x=\"15\" y=\"28\" font-size=\"14\" fill=\"#e8590c\">96 en compétition = 15 %</text><text x=\"185\" y=\"63\" font-size=\"14\" text-anchor=\"middle\" fill=\"#085a69\">les autres : 85 %</text><text x=\"165\" y=\"104\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\">640 adhérents = 100 %</text></g><path d=\"M15 84 v6 h300 v-6\" fill=\"none\" stroke=\"#25303a\" stroke-width=\"1.5\"/></svg>",
+   "retenir": [
+   "On calcule d'abord la proportion p = [[n/N]] (partie sur total).",
+   "On écrit ensuite cette proportion sur 100 pour obtenir le pourcentage.",
+   "<div class=\"formule\">pourcentage = [[n/N]] × 100</div>"
+   ],
+   "exemples": [
+   "Un cinéma de 250 places a vendu 190 billets pour une séance.",
+   "p = [[190/250]] = 0,76 = 76 % : la salle est remplie à 76 %.",
+   "17 bonnes réponses sur 25 : [[17/25]] = [[68/100]] = 68 %."
+   ]
+   },
+   {
+   "titre": "Appliquer un pourcentage",
+   "svg": "<svg viewBox=\"0 0 330 120\" role=\"img\" aria-label=\"Prix de 85 euros : la remise de 20 pour cent vaut 17 euros, il reste 68 euros à payer.\"><rect x=\"15\" y=\"40\" width=\"300\" height=\"36\" rx=\"8\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"15\" y=\"40\" width=\"60\" height=\"36\" rx=\"8\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"800\"><text x=\"45\" y=\"63\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\">17 €</text><text x=\"15\" y=\"28\" font-size=\"14\" fill=\"#e8590c\">remise de 20 %</text><text x=\"195\" y=\"63\" font-size=\"14\" text-anchor=\"middle\" fill=\"#085a69\">reste à payer : 68 €</text><text x=\"165\" y=\"104\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\">prix affiché : 85 €</text></g><path d=\"M15 84 v6 h300 v-6\" fill=\"none\" stroke=\"#25303a\" stroke-width=\"1.5\"/></svg>",
+   "retenir": [
+   "Prendre t % d'une quantité N, c'est la multiplier par [[t/100]].",
+   "<div class=\"formule\">n = [[t/100]] × N</div>",
+   "Astuces de calcul mental : 10 % = diviser par 10 ; 50 % = la moitié ; 25 % = le quart ; 5 % = la moitié de 10 %."
+   ],
+   "exemples": [
+   "Un vélo affiché 340 € est soldé à −25 %.",
+   "Montant de la remise : 0,25 × 340 = 85 €. Prix soldé : 340 − 85 = 255 €.",
+   "Calcul mental : 10 % de 47 = 4,7 ; 50 % de 86 = 43 ; 1 % de 2 300 = 23."
+   ]
+   },
+   {
+   "titre": "Retrouver le total à partir d'un pourcentage",
+   "svg": "<svg viewBox=\"0 0 330 125\" role=\"img\" aria-label=\"Barre : 210 votants représentent 35 pour cent du total ; le total vaut 210 divisé par 0,35 soit 600.\"><rect x=\"15\" y=\"40\" width=\"300\" height=\"36\" rx=\"8\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"15\" y=\"40\" width=\"105\" height=\"36\" rx=\"8\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"800\"><text x=\"67\" y=\"63\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\">210</text><text x=\"15\" y=\"28\" font-size=\"14\" fill=\"#e8590c\">35 % des inscrits</text><text x=\"218\" y=\"63\" font-size=\"16\" text-anchor=\"middle\" fill=\"#085a69\">?</text><text x=\"165\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"#25303a\">N = 210 ÷ 0,35 = 600</text></g><path d=\"M15 84 v6 h300 v-6\" fill=\"none\" stroke=\"#25303a\" stroke-width=\"1.5\"/></svg>",
+   "retenir": [
+   "Si n représente t % de N, alors [[t/100]] × N = n.",
+   "<div class=\"formule\">N = n ÷ [[t/100]] = n × [[100/t]]</div>",
+   "On vérifie toujours en recalculant t % du total trouvé."
+   ],
+   "exemples": [
+   "Une commune a recyclé 72 tonnes de déchets, soit 45 % de tous ses déchets.",
+   "0,45 × N = 72 donc N = 72 ÷ 0,45 = 160 tonnes.",
+   "Contrôle : 45 % de 160 = 0,45 × 160 = 72. ✔"
+   ]
+   },
+   {
+   "titre": "Pourcentage d'un pourcentage",
+   "svg": "<svg viewBox=\"0 0 330 165\" role=\"img\" aria-label=\"Rectangle des salariés : 25 pour cent à temps partiel, dont 80 pour cent de femmes, soit 20 pour cent de tous les salariés.\"><rect x=\"15\" y=\"15\" width=\"200\" height=\"110\" rx=\"8\" fill=\"#fff\" stroke=\"#25303a\" stroke-width=\"2\"/><rect x=\"15\" y=\"15\" width=\"50\" height=\"110\" rx=\"8\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><rect x=\"16\" y=\"37\" width=\"48\" height=\"87\" fill=\"#e8590c\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"13\"><rect x=\"228\" y=\"24\" width=\"12\" height=\"12\" fill=\"#fff\" stroke=\"#25303a\"/><text x=\"246\" y=\"35\" fill=\"#25303a\">salariés</text><rect x=\"228\" y=\"54\" width=\"12\" height=\"12\" fill=\"#d6eef0\" stroke=\"#0b7285\"/><text x=\"246\" y=\"65\" fill=\"#085a69\">25 % partiel</text><rect x=\"228\" y=\"84\" width=\"12\" height=\"12\" fill=\"#e8590c\"/><text x=\"246\" y=\"95\" fill=\"#e8590c\">80 % d’entre</text><text x=\"246\" y=\"111\" fill=\"#e8590c\">eux : femmes</text><text x=\"165\" y=\"152\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"800\" fill=\"#25303a\">0,25 × 0,8 = 0,2 = 20 % des salariés</text></g></svg>",
+   "retenir": [
+   "Si A représente t<sub>1</sub> % de B, et B représente t<sub>2</sub> % de C, alors A représente :",
+   "<div class=\"formule\"><span class=\"frac\"><span>t<sub>1</sub></span><span>100</span></span> × <span class=\"frac\"><span>t<sub>2</sub></span><span>100</span></span> de C</div>",
+   "On <b>multiplie</b> les pourcentages écrits en décimal : on ne les additionne pas et on ne les soustrait pas."
+   ],
+   "exemples": [
+   "Dans un festival, 70 % des spectateurs viennent de la région ; 30 % d'entre eux arrivent en train.",
+   "Part des spectateurs venus de la région en train : 0,7 × 0,3 = 0,21 = 21 %.",
+   "Autre cas : 20 % de 45 % donnent 0,2 × 0,45 = 0,09 = 9 %."
+   ]
+   }
+   ],
+  exercices: [
+   {
+   "type": "num",
+   "enonce": "Calculer 20 % de 135.",
+   "reponse": 27,
+   "correction": "10 % de 135 = 13,5, donc 20 % = 2 × 13,5 = 27."
+   },
+   {
+   "type": "num",
+   "enonce": "Calculer 3 % de 600.",
+   "reponse": 18,
+   "correction": "1 % de 600 = 6, donc 3 % = 3 × 6 = 18."
+   },
+   {
+   "type": "num",
+   "enonce": "Calculer 1 % de 4 200.",
+   "reponse": 42,
+   "correction": "1 % revient à diviser par 100 : 4 200 ÷ 100 = 42."
+   },
+   {
+   "type": "num",
+   "enonce": "Un joueur de tennis a réussi 42 premiers services sur 56. Quel est son pourcentage de réussite ?",
+   "reponse": 75,
+   "unite": "%",
+   "correction": "[[42/56]] = [[3/4]] = 0,75 = 75 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Écrire 0,004 sous forme de pourcentage (donner le nombre de %).",
+   "reponse": 0.4,
+   "unite": "%",
+   "correction": "On multiplie par 100 : 0,004 × 100 = 0,4, donc 0,004 = 0,4 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Écrire 2,3 sous forme de pourcentage (donner le nombre de %).",
+   "reponse": 230,
+   "unite": "%",
+   "correction": "2,3 × 100 = 230, donc 2,3 = 230 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Une veste coûte 72 € et bénéficie d'une remise de 15 %. Quel est le montant de la remise (en €) ?",
+   "reponse": 10.8,
+   "unite": "€",
+   "correction": "0,15 × 72 = 10,8 : la remise est de 10,80 €."
+   },
+   {
+   "type": "num",
+   "enonce": "Un casque audio à 95 € est vendu avec une remise de 40 %. Quel prix paie-t-on (en €) ?",
+   "reponse": 57,
+   "unite": "€",
+   "correction": "Remise : 0,4 × 95 = 38 €. Prix payé : 95 − 38 = 57 €."
+   },
+   {
+   "type": "num",
+   "enonce": "30 % de N est égal à 24. Quelle est la valeur de N ?",
+   "reponse": 80,
+   "correction": "0,3 × N = 24 donc N = 24 ÷ 0,3 = 80."
+   },
+   {
+   "type": "num",
+   "enonce": "p % de 250 est égal à 35. Quelle est la valeur de p ?",
+   "reponse": 14,
+   "correction": "[[35/250]] = 0,14 = 14 %, donc p = 14."
+   },
+   {
+   "type": "num",
+   "enonce": "Lors d'une course solidaire, 48 bénévoles encadrent l'épreuve ; ils représentent 12 % des participants. Combien y a-t-il de participants ?",
+   "reponse": 400,
+   "correction": "0,12 × N = 48 donc N = 48 ÷ 0,12 = 400."
+   },
+   {
+   "type": "num",
+   "enonce": "Dans un club, 45 % des membres sont des femmes, et 40 % d'entre elles font de la compétition. Quel pourcentage des membres sont des femmes qui font de la compétition ?",
+   "reponse": 18,
+   "unite": "%",
+   "correction": "0,45 × 0,4 = 0,18 = 18 %."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : prendre 25 % d'une quantité revient à la diviser par 4.",
+   "reponse": true,
+   "correction": "25 % = [[25/100]] = [[1/4]] : on prend le quart, donc on divise par 4."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : 30 % de 50 est égal à 50 % de 30.",
+   "reponse": true,
+   "correction": "0,3 × 50 = 15 et 0,5 × 30 = 15 : t % de N = N % de t, car la multiplication est commutative."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : un pourcentage ne peut jamais dépasser 100 %.",
+   "reponse": false,
+   "correction": "Une partie ne dépasse pas 100 % du tout, mais on peut écrire 150 % = 1,5 pour comparer deux quantités (par exemple après une hausse)."
+   }
+   ],
+  qcm: [
+   {
+   "q": "Le nombre 0,9 s'écrit en pourcentage :",
+   "options": [
+   "0,9 %",
+   "90 %",
+   "9 %",
+   "900 %"
+   ],
+   "reponse": 1,
+   "explication": "0,9 × 100 = 90, donc 0,9 = 90 %."
+   },
+   {
+   "q": "Dans un lycée de 1 200 élèves, 15 % sont internes. Combien y a-t-il d'internes ?",
+   "options": [
+   "150",
+   "80",
+   "120",
+   "180"
+   ],
+   "reponse": 3,
+   "explication": "10 % de 1 200 = 120 et 5 % = 60, donc 15 % = 180."
+   },
+   {
+   "q": "Une salle de sport compte 360 abonnés, dont 54 viennent le dimanche. Quel pourcentage des abonnés viennent le dimanche ?",
+   "options": [
+   "15 %",
+   "5,4 %",
+   "18 %",
+   "54 %"
+   ],
+   "reponse": 0,
+   "explication": "[[54/360]] = 0,15 = 15 %."
+   },
+   {
+   "q": "Un jean à 64 € bénéficie d'une remise de 25 %. Quel est le prix payé ?",
+   "options": [
+   "39 €",
+   "16 €",
+   "48 €",
+   "52 €"
+   ],
+   "reponse": 2,
+   "explication": "Remise : 25 % de 64 = 16 €. Prix payé : 64 − 16 = 48 €. (16 € est la remise, pas le prix.)"
+   },
+   {
+   "q": "35 % de N est égal à 28. Que vaut N ?",
+   "options": [
+   "9,8",
+   "63",
+   "80",
+   "98"
+   ],
+   "reponse": 2,
+   "explication": "0,35 × N = 28 donc N = 28 ÷ 0,35 = 80. (9,8 = 35 % de 28 : erreur classique.)"
+   },
+   {
+   "q": "Quel calcul donne 5 % de 340 ?",
+   "options": [
+   "340 ÷ 20",
+   "340 × 5",
+   "340 ÷ 5",
+   "340 × 0,5"
+   ],
+   "reponse": 0,
+   "explication": "5 % = [[5/100]] = [[1/20]] : on divise par 20, ce qui donne 17."
+   },
+   {
+   "q": "Dans une ville, 55 % des habitants ont un vélo et 20 % de ces cyclistes s'en servent pour aller travailler. Quelle part des habitants va travailler à vélo ?",
+   "options": [
+   "75 %",
+   "35 %",
+   "20 %",
+   "11 %"
+   ],
+   "reponse": 3,
+   "explication": "0,55 × 0,2 = 0,11 = 11 %. On multiplie, on n'additionne pas."
+   },
+   {
+   "q": "Le pourcentage 0,5 % s'écrit en décimal :",
+   "options": [
+   "0,5",
+   "0,005",
+   "0,05",
+   "5"
+   ],
+   "reponse": 1,
+   "explication": "0,5 ÷ 100 = 0,005."
+   },
+   {
+   "q": "Un club de 80 membres en compte 26 de moins de 18 ans. Quel est le pourcentage de moins de 18 ans ?",
+   "options": [
+   "32,5 %",
+   "26 %",
+   "3,25 %",
+   "54 %"
+   ],
+   "reponse": 0,
+   "explication": "[[26/80]] = 0,325 = 32,5 %."
+   },
+   {
+   "q": "Lors d'une élection, 1 330 votants représentent 70 % des inscrits. Combien y a-t-il d'inscrits ?",
+   "options": [
+   "931",
+   "2 260",
+   "1 400",
+   "1 900"
+   ],
+   "reponse": 3,
+   "explication": "0,7 × N = 1 330 donc N = 1 330 ÷ 0,7 = 1 900. (931 = 70 % de 1 330 : erreur classique.)"
+   }
+   ]
+},
+{
+  id: "ch03",
+  numero: 3,
+  titre: "Passer du pourcentage au coefficient multiplicateur",
+  theme: "evol",
+  icone: "<svg viewBox=\"0 0 52 52\" aria-hidden=\"true\"><rect width=\"52\" height=\"52\" rx=\"14\" fill=\"#d6eef0\"/><path d=\"M10 38 L22 26 L29 32 L41 16\" fill=\"none\" stroke=\"#0b7285\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33 15 H42 V24\" fill=\"none\" stroke=\"#e8590c\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  intro: [ "Quand un prix augmente ou baisse d'un certain pourcentage, on peut calculer le nouveau prix en une seule multiplication.", "Le nombre par lequel on multiplie s'appelle le coefficient multiplicateur ; il est lié au taux d'évolution par une relation très simple.", "Ce chapitre fait passer d'un taux d'évolution à son coefficient multiplicateur, et inversement." ],
+  sections: [
+   {
+   "titre": "Du taux d'évolution au coefficient multiplicateur",
+   "svg": "<svg viewBox=\"0 0 330 130\" role=\"img\" aria-label=\"Droite graduée de 0,5 à 1,5 : à gauche de 1, coefficient de baisse 0,94 ; à droite, coefficient de hausse 1,18.\"><rect x=\"20\" y=\"52\" width=\"145\" height=\"10\" fill=\"#ffe8cc\"/><rect x=\"165\" y=\"52\" width=\"145\" height=\"10\" fill=\"#d6eef0\"/><line x1=\"20\" y1=\"57\" x2=\"314\" y2=\"57\" stroke=\"#25303a\" stroke-width=\"2\"/><g stroke=\"#25303a\" stroke-width=\"2\"><line x1=\"20\" y1=\"50\" x2=\"20\" y2=\"64\"/><line x1=\"92.5\" y1=\"50\" x2=\"92.5\" y2=\"64\"/><line x1=\"165\" y1=\"44\" x2=\"165\" y2=\"70\"/><line x1=\"237.5\" y1=\"50\" x2=\"237.5\" y2=\"64\"/><line x1=\"310\" y1=\"50\" x2=\"310\" y2=\"64\"/></g><g font-family=\"system-ui,sans-serif\" font-size=\"13\" text-anchor=\"middle\" fill=\"#25303a\"><text x=\"20\" y=\"84\">0,5</text><text x=\"92.5\" y=\"84\">0,75</text><text x=\"165\" y=\"84\" font-weight=\"800\">1</text><text x=\"237.5\" y=\"84\">1,25</text><text x=\"310\" y=\"84\" text-anchor=\"end\">1,5</text></g><circle cx=\"147.6\" cy=\"57\" r=\"6\" fill=\"#e8590c\"/><circle cx=\"217.2\" cy=\"57\" r=\"6\" fill=\"#0b7285\"/><g font-family=\"system-ui,sans-serif\" font-weight=\"800\" font-size=\"14\" text-anchor=\"middle\"><text x=\"140\" y=\"36\" fill=\"#e8590c\">0,94</text><text x=\"217.2\" y=\"36\" fill=\"#0b7285\">1,18</text><text x=\"92.5\" y=\"112\" fill=\"#e8590c\">baisse : CM &lt; 1</text><text x=\"237.5\" y=\"112\" fill=\"#085a69\">hausse : CM &gt; 1</text></g></svg>",
+   "retenir": [
+   "Une évolution de taux t (écrit en décimal) correspond au <b>coefficient multiplicateur</b> :",
+   "<div class=\"formule\">CM = 1 + t</div>",
+   "Pour une hausse, t est positif et CM &gt; 1. Pour une baisse, t est négatif et 0 &lt; CM &lt; 1.",
+   "Augmenter de t %, c'est multiplier par 1 + [[t/100]] ; diminuer de t %, c'est multiplier par 1 − [[t/100]]."
+   ],
+   "exemples": [
+   "Hausse de 9 % : CM = 1 + 0,09 = 1,09.",
+   "Baisse de 40 % : CM = 1 − 0,4 = 0,6.",
+   "Hausse de 100 % : CM = 1 + 1 = 2 (la valeur double).",
+   "Un loyer de 600 € augmente de 3 % : 600 × 1,03 = 618 €."
+   ]
+   },
+   {
+   "titre": "Du coefficient multiplicateur au taux d'évolution",
+   "svg": "<svg viewBox=\"0 0 330 120\" role=\"img\" aria-label=\"Multiplier par 1,35 correspond à plus 35 pour cent ; multiplier par 0,70 correspond à moins 30 pour cent.\"><g font-family=\"system-ui,sans-serif\" font-weight=\"800\"><rect x=\"15\" y=\"15\" width=\"110\" height=\"38\" rx=\"10\" fill=\"#d6eef0\" stroke=\"#0b7285\" stroke-width=\"2\"/><text x=\"70\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#085a69\">× 1,35</text><path d=\"M135 34 H195\" stroke=\"#25303a\" stroke-width=\"2.5\"/><path d=\"M195 34 l-9 -6 M195 34 l-9 6\" stroke=\"#25303a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"165\" y=\"26\" font-size=\"13\" text-anchor=\"middle\" fill=\"#25303a\">− 1</text><rect x=\"205\" y=\"15\" width=\"110\" height=\"38\" rx=\"10\" fill=\"#0b7285\"/><text x=\"260\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\">+ 35 %</text><rect x=\"15\" y=\"68\" width=\"110\" height=\"38\" rx=\"10\" fill=\"#ffe8cc\" stroke=\"#e8590c\" stroke-width=\"2\"/><text x=\"70\" y=\"93\" font-size=\"16\" text-anchor=\"middle\" fill=\"#9a3a06\">× 0,70</text><path d=\"M135 87 H195\" stroke=\"#25303a\" stroke-width=\"2.5\"/><path d=\"M195 87 l-9 -6 M195 87 l-9 6\" stroke=\"#25303a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"165\" y=\"79\" font-size=\"13\" text-anchor=\"middle\" fill=\"#25303a\">− 1</text><rect x=\"205\" y=\"68\" width=\"110\" height=\"38\" rx=\"10\" fill=\"#e8590c\"/><text x=\"260\" y=\"93\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\">− 30 %</text></g></svg>",
+   "retenir": [
+   "À partir du coefficient multiplicateur, on retrouve le taux d'évolution :",
+   "<div class=\"formule\">t = CM − 1</div>",
+   "Si t &gt; 0, l'évolution est une hausse ; si t &lt; 0, c'est une baisse. On donne en général t en pourcentage."
+   ],
+   "exemples": [
+   "CM = 1,08 : t = 1,08 − 1 = 0,08 = +8 %, une hausse de 8 %.",
+   "CM = 0,85 : t = 0,85 − 1 = −0,15 = −15 %, une baisse de 15 %.",
+   "CM = 0,5 : t = −0,5 = −50 % (la valeur est divisée par 2)."
+   ]
+   }
+   ],
+  exercices: [
+   {
+   "type": "num",
+   "enonce": "Augmenter une quantité de 23 % revient à la multiplier par quel nombre ?",
+   "reponse": 1.23,
+   "correction": "CM = 1 + 0,23 = 1,23."
+   },
+   {
+   "type": "num",
+   "enonce": "Diminuer une quantité de 12 % revient à la multiplier par quel nombre ?",
+   "reponse": 0.88,
+   "correction": "CM = 1 − 0,12 = 0,88."
+   },
+   {
+   "type": "num",
+   "enonce": "Diminuer une quantité de 70 % revient à la multiplier par quel nombre ?",
+   "reponse": 0.3,
+   "correction": "CM = 1 − 0,7 = 0,3."
+   },
+   {
+   "type": "num",
+   "enonce": "Augmenter une quantité de 5 % revient à la multiplier par quel nombre ?",
+   "reponse": 1.05,
+   "correction": "CM = 1 + 0,05 = 1,05."
+   },
+   {
+   "type": "num",
+   "enonce": "Augmenter une quantité de 200 % revient à la multiplier par quel nombre ?",
+   "reponse": 3,
+   "correction": "CM = 1 + 2 = 3 : la quantité est triplée."
+   },
+   {
+   "type": "num",
+   "enonce": "Multiplier par 1,32 revient à augmenter de combien de pourcents ?",
+   "reponse": 32,
+   "unite": "%",
+   "correction": "t = 1,32 − 1 = 0,32 = +32 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Multiplier par 0,95 revient à diminuer de combien de pourcents ?",
+   "reponse": 5,
+   "unite": "%",
+   "correction": "t = 0,95 − 1 = −0,05 = −5 % : c'est une baisse de 5 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Multiplier par 0,4 revient à diminuer de combien de pourcents ?",
+   "reponse": 60,
+   "unite": "%",
+   "correction": "t = 0,4 − 1 = −0,6 = −60 % : c'est une baisse de 60 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Multiplier par 2,5 revient à augmenter de combien de pourcents ?",
+   "reponse": 150,
+   "unite": "%",
+   "correction": "t = 2,5 − 1 = 1,5 = +150 %."
+   },
+   {
+   "type": "num",
+   "enonce": "Un abonnement de 40 € augmente de 15 %. Quel est son nouveau prix (en €) ?",
+   "reponse": 46,
+   "unite": "€",
+   "correction": "CM = 1,15 et 40 × 1,15 = 46 €."
+   },
+   {
+   "type": "num",
+   "enonce": "Un stock de 250 pièces diminue de 8 %. Combien reste-t-il de pièces ?",
+   "reponse": 230,
+   "correction": "CM = 0,92 et 250 × 0,92 = 230 pièces."
+   },
+   {
+   "type": "num",
+   "enonce": "Déterminer t sachant que 1 + [[t/100]] = 1,14.",
+   "reponse": 14,
+   "correction": "[[t/100]] = 1,14 − 1 = 0,14, donc t = 14."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : diminuer une quantité de 20 % revient à la multiplier par 0,2.",
+   "reponse": false,
+   "correction": "CM = 1 − 0,2 = 0,8. Multiplier par 0,2, c'est diminuer de 80 %."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : un coefficient multiplicateur de 1,07 correspond à une hausse de 7 %.",
+   "reponse": true,
+   "correction": "t = 1,07 − 1 = 0,07 = +7 %."
+   },
+   {
+   "type": "vf",
+   "enonce": "Vrai ou faux : un coefficient multiplicateur de 0,99 correspond à une baisse de 99 %.",
+   "reponse": false,
+   "correction": "t = 0,99 − 1 = −0,01 = −1 % : c'est une baisse de 1 % seulement."
+   }
+   ],
+  qcm: [
+   {
+   "q": "Une valeur a été triplée. Cela correspond à un taux d'évolution de :",
+   "options": [
+   "+300 %",
+   "+3 %",
+   "+30 %",
+   "+200 %"
+   ],
+   "reponse": 3,
+   "explication": "CM = 3, donc t = 3 − 1 = 2 = +200 %."
+   },
+   {
+   "q": "Le taux d'évolution associé au coefficient multiplicateur 0,98 est :",
+   "options": [
+   "+98 %",
+   "−2 %",
+   "−98 %",
+   "−0,2 %"
+   ],
+   "reponse": 1,
+   "explication": "t = 0,98 − 1 = −0,02 = −2 %."
+   },
+   {
+   "q": "Un prix passe de 50 € à 35 €. Il a été multiplié par :",
+   "options": [
+   "1,5",
+   "0,3",
+   "0,7",
+   "1,15"
+   ],
+   "reponse": 2,
+   "explication": "[[35/50]] = 0,7. (0,3 correspond à la baisse de 30 %, pas au coefficient.)"
+   },
+   {
+   "q": "Diminuer une valeur de 25 % revient à la multiplier par :",
+   "options": [
+   "0,75",
+   "0,25",
+   "1,25",
+   "0,975"
+   ],
+   "reponse": 0,
+   "explication": "CM = 1 − 0,25 = 0,75."
+   },
+   {
+   "q": "Augmenter une valeur de 0,5 % revient à la multiplier par :",
+   "options": [
+   "1,005",
+   "1,5",
+   "1,05",
+   "0,995"
+   ],
+   "reponse": 0,
+   "explication": "0,5 % = 0,005, donc CM = 1 + 0,005 = 1,005."
+   },
+   {
+   "q": "Un coefficient multiplicateur de 1,4 correspond à :",
+   "options": [
+   "une hausse de 4 %",
+   "une baisse de 40 %",
+   "une hausse de 40 %",
+   "une hausse de 140 %"
+   ],
+   "reponse": 2,
+   "explication": "t = 1,4 − 1 = 0,4 = +40 %."
+   },
+   {
+   "q": "Une valeur est divisée par 2. Le taux d'évolution est :",
+   "options": [
+   "−2 %",
+   "−50 %",
+   "−200 %",
+   "+50 %"
+   ],
+   "reponse": 1,
+   "explication": "Diviser par 2, c'est multiplier par 0,5 : t = 0,5 − 1 = −0,5 = −50 %."
+   },
+   {
+   "q": "Une ville de 12 000 habitants voit sa population augmenter de 5 %. Elle compte alors :",
+   "options": [
+   "12 050 habitants",
+   "12 500 habitants",
+   "17 000 habitants",
+   "12 600 habitants"
+   ],
+   "reponse": 3,
+   "explication": "12 000 × 1,05 = 12 600."
+   },
+   {
+   "q": "Lequel de ces coefficients multiplicateurs correspond à une baisse ?",
+   "options": [
+   "1,01",
+   "1",
+   "0,87",
+   "2"
+   ],
+   "reponse": 2,
+   "explication": "Un coefficient compris entre 0 et 1 traduit une baisse : 0,87 correspond à −13 %. (CM = 1 signifie aucune évolution.)"
+   },
+   {
+   "q": "Un tarif passe de 80 € à 92 €. Le taux d'évolution est :",
+   "options": [
+   "+15 %",
+   "+12 %",
+   "+1,15 %",
+   "+92 %"
+   ],
+   "reponse": 0,
+   "explication": "CM = [[92/80]] = 1,15, donc t = +15 %."
+   }
+   ]
+}
+];
+
+/* =====================================================================
+   MOTEUR (commun à tous les chapitres)
+   ===================================================================== */
+const LETTERS = ["A", "B", "C", "D"];
+const TABS = [ { id: "cours", nom: "Cours" }, { id: "exercices", nom: "Exercices" }, { id: "qcm", nom: "QCM" } ];
+const app = document.getElementById("app");
+let qcmState = {}; // { chapId: { answers: [indexChoisi | null] } }
+
+function fmt(s) {
+  return String(s).replace(/\[\[([^\]\/]+)\/([^\]]+)\]\]/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function nb(x) { return String(x).replace(".", ","); }
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(SUBJECT.storageKey)) || {}; } catch (e) { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(SUBJECT.storageKey, JSON.stringify(p)); } catch (e) { /* stockage indisponible */ }
+}
+function chapProgress(id) { return loadProgress()[id] || {}; }
+function setChapProgress(id, data) { const p = loadProgress(); p[id] = Object.assign({}, p[id], data); saveProgress(p); }
+function isValidated(id) { return !!chapProgress(id).qcmFait; }
+function findChapter(id) { return CHAPTERS.find(c => c.id === id); }
+function themeOf(ch) { return THEMES.find(t => t.id === ch.theme) || { nom: "Autres", couleur: "#0b7285" }; }
+
+/* ---------- Routage : #ch01--qcm ---------- */
+function parseHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return { view: "home" };
+  const [id, tab] = h.split("--");
+  if (!findChapter(id)) return { view: "home" };
+  return { view: "chap", id, tab: TABS.some(t => t.id === tab) ? tab : "cours" };
+}
+function go(hash) { if (location.hash.slice(1) === hash) render(); else location.hash = hash; }
+function render() {
+  const r = parseHash();
+  if (r.view === "home") renderHome(); else renderChapter(r.id, r.tab);
+}
+
+/* ---------- Accueil ---------- */
+function renderHome() {
+  const total = CHAPTERS.length;
+  const done = CHAPTERS.filter(c => isValidated(c.id)).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  let html = '<section class="panel"><h2>' + esc(SUBJECT.matiere) + " · " + esc(SUBJECT.niveau) + '</h2>' +
+    '<p class="muted">Un chapitre est validé quand son QCM est terminé.</p>' +
+    '<div class="prog-row"><span>Progression</span><span>' + done + " / " + total + " chapitre" + (total > 1 ? "s" : "") + " · " + pct + ' %</span></div>' +
+    '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div></section>';
+
+  THEMES.forEach(t => {
+    const chs = CHAPTERS.filter(c => c.theme === t.id).sort((a, b) => a.numero - b.numero);
+    if (!chs.length) return;
+    html += '<section class="panel" style="background:transparent;border:0;padding:0"><h3 class="theme-title"><i style="background:' + t.couleur + '"></i>' + esc(t.nom) + '</h3><div class="cards">';
+    chs.forEach(c => {
+      const pr = chapProgress(c.id);
+      const badge = pr.qcmFait ? '<span class="badge ok">Validé ✓ · meilleur score ' + pr.meilleur + "/" + c.qcm.length + "</span>" : '<span class="badge">À faire</span>';
+      html += '<button class="chap-card nav-btn-card" data-action="open" data-id="' + c.id + '" style="--tc:' + t.couleur + '">' + (c.icone || "") +
+        '<span class="meta"><span class="num">Chapitre ' + c.numero + '</span><strong>' + esc(c.titre) + "</strong>" + badge + "</span></button>";
+    });
+    html += "</div></section>";
+  });
+
+  html += '<details class="install"><summary>📲 Installer l\'appli sur ton téléphone</summary><ul>' +
+    "<li><b>Android (Chrome) :</b> ouvre le menu ⋮ puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</li>" +
+    "<li><b>iPhone (Safari) :</b> touche le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil ».</li>" +
+    "<li>Une fois installée, l'appli fonctionne même sans connexion. Ta progression reste sur ton téléphone.</li></ul></details>";
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Chapitre ---------- */
+function renderChapter(id, tab) {
+  const ch = findChapter(id);
+  const t = themeOf(ch);
+  let html = '<div class="chap-head"><button class="nav-btn back" data-action="home">← Accueil</button>' +
+    '<p class="muted" style="color:' + t.couleur + ';font-weight:700">' + esc(t.nom) + " · Chapitre " + ch.numero + '</p><h2>' + esc(ch.titre) + "</h2></div>" +
+    '<div class="tabs" role="tablist">' + TABS.map(x => '<button class="tab-btn" role="tab" data-tab="' + x.id + '" aria-selected="' + (x.id === tab) + '">' + x.nom + "</button>").join("") + "</div>" +
+    '<div id="tab-content" style="display:flex;flex-direction:column;gap:18px"></div>';
+  app.innerHTML = html;
+  const box = document.getElementById("tab-content");
+  if (tab === "cours") box.innerHTML = coursHTML(ch);
+  else if (tab === "exercices") box.innerHTML = exercicesHTML(ch);
+  else box.innerHTML = qcmHTML(ch);
+  window.scrollTo(0, 0);
+}
+
+function coursHTML(ch) {
+  let h = '<div class="intro">' + ch.intro.map(l => "<p>" + fmt(l) + "</p>").join("") + "</div>";
+  ch.sections.forEach((s, i) => {
+    h += '<article class="panel"><h3 class="section-title"><span class="n">' + (i + 1) + '.</span><span>' + fmt(s.titre) + '</span></h3>' +
+      '<div class="illus">' + s.svg + "</div>" +
+      '<div class="retenir"><span class="lab">À retenir</span>' + s.retenir.map(r => "<div>" + fmt(r) + "</div>").join("") + "</div>" +
+      '<div class="exemple"><span class="lab">Exemple' + (s.exemples.length > 1 ? "s" : "") + '</span>' + s.exemples.map(r => "<div>" + fmt(r) + "</div>").join("") + "</div></article>";
+  });
+  h += '<button class="nav-btn primary" data-action="tab" data-tab="exercices">Passer aux exercices →</button>';
+  return h;
+}
+
+function exercicesHTML(ch) {
+  let h = '<p class="muted">Écris ta réponse (virgule ou point acceptés), puis vérifie. La correction détaillée est disponible pour chaque exercice.</p>';
+  ch.exercices.forEach((ex, i) => {
+    h += '<article class="panel ex-block" data-ex="' + i + '"><div><span class="ex-num">Exercice ' + (i + 1) + "</span></div><div>" + fmt(ex.enonce) + "</div>";
+    if (ex.type === "vf") {
+      h += '<div class="vf-row"><button class="vf-btn" data-val="true">Vrai</button><button class="vf-btn" data-val="false">Faux</button></div>';
+    } else {
+      h += '<div class="ex-row"><input type="text" inputmode="decimal" autocomplete="off" id="ex-' + ch.id + "-" + i + '" aria-label="Réponse de l\'exercice ' + (i + 1) + '" placeholder="Ta réponse' + (ex.unite ? " (en " + esc(ex.unite) + ")" : "") + '"><button class="check-btn">Vérifier</button></div>';
+    }
+    h += '<p class="feedback" hidden></p><button class="sol-btn">Voir la correction</button><div class="correction" hidden>' + fmt(ex.correction) + "</div></article>";
+  });
+  h += '<button class="nav-btn primary" data-action="tab" data-tab="qcm">Passer au QCM →</button>';
+  return h;
+}
+
+function qcmHTML(ch) {
+  const st = qcmState[ch.id] || (qcmState[ch.id] = { answers: ch.qcm.map(() => null) });
+  const pr = chapProgress(ch.id);
+  let h = '<p class="muted">' + ch.qcm.length + " questions, une seule bonne réponse à chaque fois. L'explication s'affiche après ta réponse." + (pr.qcmFait ? " Meilleur score : " + pr.meilleur + "/" + ch.qcm.length + "." : "") + "</p>";
+  ch.qcm.forEach((q, i) => {
+    const chosen = st.answers[i];
+    h += '<article class="panel q-block" data-q="' + i + '"><span class="qnum">Question ' + (i + 1) + " / " + ch.qcm.length + "</span><div>" + fmt(q.q) + '</div><div class="answers">';
+    q.options.forEach((o, k) => {
+      let cls = "ans-btn";
+      if (chosen !== null) { if (k === q.reponse) cls += " correct"; else if (k === chosen) cls += " wrong"; }
+      h += '<button class="' + cls + '" data-k="' + k + '"' + (chosen !== null ? " disabled" : "") + '><span class="let">' + LETTERS[k] + "</span><span>" + fmt(o) + "</span></button>";
+    });
+    h += '</div><div class="explication"' + (chosen === null ? " hidden" : "") + "><b>" + (chosen === q.reponse ? "Bonne réponse. " : "Réponse attendue : " + LETTERS[q.reponse] + ". ") + "</b>" + fmt(q.explication) + "</div></article>";
+  });
+  h += '<div class="scorebar" id="scorebar">' + scoreText(ch) + "</div>";
+  h += '<div id="qcm-result">' + resultHTML(ch) + "</div>";
+  return h;
+}
+function qcmScore(ch) {
+  const st = qcmState[ch.id];
+  let ok = 0, ans = 0;
+  st.answers.forEach((a, i) => { if (a !== null) { ans++; if (a === ch.qcm[i].reponse) ok++; } });
+  return { ok, ans, n: ch.qcm.length };
+}
+function scoreText(ch) { const s = qcmScore(ch); return "Score : " + s.ok + " / " + s.ans + " · " + s.ans + " sur " + s.n + " répondues"; }
+function resultHTML(ch) {
+  const s = qcmScore(ch);
+  if (s.ans < s.n) return "";
+  const msg = s.ok === s.n ? "Parfait, chapitre maîtrisé !" : s.ok >= s.n * 0.7 ? "Bien joué ! Relis les explications des erreurs." : "Revois le cours puis retente le QCM.";
+  return '<section class="panel result"><span class="lab muted">Score final</span><span class="big" id="final-score">' + s.ok + " / " + s.n + "</span><p>" + msg + '</p><p class="muted">Chapitre validé ✓</p>' +
+    '<div class="ex-row" style="justify-content:center"><button class="nav-btn" data-action="restart">Recommencer le QCM</button><button class="nav-btn primary" data-action="home">Retour à l\'accueil</button></div></section>';
+}
+
+/* ---------- Réponses QCM : tout se passe dans le bloc de la question ---------- */
+function answerQcm(btn) {
+  const block = btn.closest(".q-block");
+  if (!block) return;
+  const chId = parseHash().id;
+  const ch = findChapter(chId);
+  const i = Number(block.dataset.q);
+  const st = qcmState[chId];
+  if (st.answers[i] !== null) return;
+  const k = Number(btn.dataset.k);
+  const q = ch.qcm[i];
+  st.answers[i] = k;
+  const buttons = block.querySelectorAll(".ans-btn");
+  buttons.forEach(b => {
+    b.disabled = true;
+    const bk = Number(b.dataset.k);
+    if (bk === q.reponse) b.classList.add("correct");
+    else if (bk === k) b.classList.add("wrong");
+  });
+  const ex = block.querySelector(".explication");
+  ex.innerHTML = "<b>" + (k === q.reponse ? "Bonne réponse. " : "Réponse attendue : " + LETTERS[q.reponse] + ". ") + "</b>" + fmt(q.explication);
+  ex.hidden = false;
+  document.getElementById("scorebar").textContent = scoreText(ch);
+  const s = qcmScore(ch);
+  if (s.ans === s.n) {
+    const prev = chapProgress(chId);
+    setChapProgress(chId, { qcmFait: true, dernier: s.ok, meilleur: Math.max(s.ok, prev.meilleur || 0) });
+    document.getElementById("qcm-result").innerHTML = resultHTML(ch);
+  }
+}
+
+/* ---------- Exercices : vrai / faux et réponses numériques ---------- */
+function parseNum(str) {
+  let s = String(str).trim().replace(/\s/g, "").replace(/[%€a-zA-Zéè]/g, "").replace(/,/g, ".");
+  if (s === "") return NaN;
+  if (s.includes("/")) { const [a, b] = s.split("/").map(Number); return b ? a / b : NaN; }
+  return Number(s);
+}
+function answerVF(btn) {
+  const block = btn.closest(".ex-block");
+  if (!block) return;
+  const ch = findChapter(parseHash().id);
+  const ex = ch.exercices[Number(block.dataset.ex)];
+  const val = btn.dataset.val === "true";
+  const buttons = block.querySelectorAll(".vf-btn");
+  if ([...buttons].some(b => b.disabled)) return;
+  buttons.forEach(b => {
+    b.disabled = true;
+    const bv = b.dataset.val === "true";
+    if (bv === ex.reponse) b.classList.add("correct");
+    else if (bv === val) b.classList.add("wrong");
+  });
+  showFeedback(block, val === ex.reponse, ex.reponse ? "Vrai" : "Faux");
+}
+function checkNum(btn) {
+  const block = btn.closest(".ex-block");
+  if (!block) return;
+  const ch = findChapter(parseHash().id);
+  const ex = ch.exercices[Number(block.dataset.ex)];
+  const input = block.querySelector("input");
+  const v = parseNum(input.value);
+  if (isNaN(v)) { const f = block.querySelector(".feedback"); f.hidden = false; f.className = "feedback ko"; f.textContent = "Écris un nombre, par exemple 12,5."; return; }
+  const ok = Math.abs(v - ex.reponse) < 1e-6;
+  input.classList.toggle("is-ok", ok);
+  input.classList.toggle("is-ko", !ok);
+  showFeedback(block, ok, nb(ex.reponse) + (ex.unite ? " " + ex.unite : ""));
+}
+function showFeedback(block, ok, bonne) {
+  const f = block.querySelector(".feedback");
+  f.hidden = false;
+  f.className = "feedback " + (ok ? "ok" : "ko");
+  f.innerHTML = ok ? "Bonne réponse ✓" : 'Pas tout à fait. Bonne réponse : <span class="good">' + esc(bonne) + "</span>";
+}
+function toggleSol(btn) {
+  const block = btn.closest(".ex-block");
+  const c = block.querySelector(".correction");
+  c.hidden = !c.hidden;
+  btn.textContent = c.hidden ? "Voir la correction" : "Masquer la correction";
+}
+
+/* ---------- Délégation des clics ---------- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || !app.contains(b)) return;
+  if (b.classList.contains("ans-btn")) return answerQcm(b);
+  if (b.classList.contains("vf-btn")) return answerVF(b);
+  if (b.classList.contains("check-btn")) return checkNum(b);
+  if (b.classList.contains("sol-btn")) return toggleSol(b);
+  if (b.classList.contains("tab-btn")) return go(parseHash().id + "--" + b.dataset.tab);
+  const a = b.dataset.action;
+  if (a === "home") return go("");
+  if (a === "open") return go(b.dataset.id + "--cours");
+  if (a === "tab") return go(parseHash().id + "--" + b.dataset.tab);
+  if (a === "restart") { const id = parseHash().id; delete qcmState[id]; return render(); }
+});
+app.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches(".ex-row input")) { const b = e.target.parentElement.querySelector(".check-btn"); if (b) checkNum(b); }
+});
+window.addEventListener("hashchange", render);
+render();
+
+/* ---------- Appli installable : service worker ---------- */
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+</script>
+</body>
+</html>
