@@ -1,6 +1,6 @@
 // Service worker : met tous les fichiers de l'appli en cache pour un usage hors connexion.
 // Augmenter CACHE_VERSION à chaque mise à jour de l'appli (v1 → v2 → v3...).
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v7";
 const CACHE_NAME = "automaths2nde-" + CACHE_VERSION;
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
